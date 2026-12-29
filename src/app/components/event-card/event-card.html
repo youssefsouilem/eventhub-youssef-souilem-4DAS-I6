@@ -1,0 +1,34 @@
+<article class="event-card">
+  <img class="event-image" [src]="event().imageUrl" [alt]="event().title" />
+
+  <div class="event-content">
+    <p class="event-category">{{ event().category | uppercase }}</p>
+    <h2>{{ event().title }}</h2>
+    <p class="event-date">{{ event().date | date: 'fullDate' }}</p>
+    <p class="event-place">{{ event().place }}</p>
+    <p class="event-description">{{ event().description }}</p>
+    <p class="event-price">
+      @if (event().price === 0) {
+        Gratuit
+      } @else {
+        {{ event().price | currency: 'TND' }}
+      }
+    </p>
+
+    <div class="event-actions">
+      <button
+        type="button"
+        class="favorite-button"
+        [class.active]="favorite()"
+        (click)="favoriteToggled.emit(event().id)"
+      >
+        @if (favorite()) {
+          Retirer des favoris
+        } @else {
+          Ajouter aux favoris
+        }
+      </button>
+      <a class="details-link" [routerLink]="['/events', event().id]">Voir les détails</a>
+    </div>
+  </div>
+</article>

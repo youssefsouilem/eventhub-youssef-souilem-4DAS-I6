@@ -1,0 +1,44 @@
+<section class="event-list" aria-labelledby="event-list-title">
+  <div class="list-heading">
+    <div>
+      <p class="eyebrow">La vie étudiante en un clic</p>
+      <h1 id="event-list-title">Événements à venir</h1>
+    </div>
+    <p class="favorite-count" aria-live="polite">
+      Favoris : <strong>{{ favoriteCount() }}</strong>
+    </p>
+  </div>
+
+  <div class="filters" aria-label="Filtrer par catégorie">
+    <button
+      type="button"
+      [class.active]="selectedCategory() === 'Tous'"
+      [attr.aria-pressed]="selectedCategory() === 'Tous'"
+      (click)="selectCategory('Tous')"
+    >
+      Tous
+    </button>
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="event-grid">
+    @for (event of visibleEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [favorite]="isFavorite(event.id)"
+        (favoriteToggled)="toggleFavorite($event)"
+      ></app-event-card>
+    } @empty {
+      <p class="empty-message">Aucun événement disponible</p>
+    }
+  </div>
+</section>

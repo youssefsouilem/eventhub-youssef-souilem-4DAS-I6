@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.not-found-page {
+  padding: 2rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  text-align: center;
+}
+
+.error-code {
+  margin: 0;
+  color: #466581;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  color: #17324d;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+}
+
+.not-found-page > p:not(.error-code) {
+  color: #475569;
+}
+
+.not-found-page a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.45rem;
+  color: #fff;
+  background: #17324d;
+  font-weight: 700;
+  text-decoration: none;
+}

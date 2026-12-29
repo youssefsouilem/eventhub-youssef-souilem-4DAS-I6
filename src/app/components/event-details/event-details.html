@@ -1,0 +1,26 @@
+@if (event(); as selectedEvent) {
+  <article class="event-details">
+    <a class="back-link" routerLink="/events">← Retour aux événements</a>
+    <img [src]="selectedEvent.imageUrl" [alt]="selectedEvent.title" />
+
+    <div class="details-content">
+      <p class="event-category">{{ selectedEvent.category | uppercase }}</p>
+      <h1>{{ selectedEvent.title }}</h1>
+      <p class="event-date">{{ selectedEvent.date | date: 'fullDate' }}</p>
+      <p><strong>Lieu :</strong> {{ selectedEvent.place }}</p>
+      <p class="description">{{ selectedEvent.description }}</p>
+      <p class="event-price">
+        @if (selectedEvent.price === 0) {
+          Gratuit
+        } @else {
+          {{ selectedEvent.price | currency: 'TND' }}
+        }
+      </p>
+    </div>
+  </article>
+} @else {
+  <section class="not-found-event">
+    <h1>Événement introuvable</h1>
+    <a routerLink="/events">Retour à la liste des événements</a>
+  </section>
+}
